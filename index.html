@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lizita Jewellery</title>
+<meta name="description" content="Lizita Jewellery – handmade jewellery for a special, delicate finish to your outfit.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, elegant, quiet – a boutique, not a marketplace
+   IDEA: a velvet-lined jewellery tray with a pale-blue card tag on each piece
+   PICTURE: the pieces themselves, large, on navy velvet
+   COLOUR and TYPE: Lizita navy + pale linen blue + soft gold; Cormorant Garamond + Jost
+   LAYOUT: logo header, hero (words + photo pair), filterable shop grid, about, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f7fc,#0b1428);
+  --card:light-dark(#ffffff,#13203d);
+  --ink:light-dark(#0e1a33,#e8eef8);
+  --soft:light-dark(#4a5672,#b4c0d8);
+  --navy:#0e1a33;
+  --pale:#dfe8f5;
+  --gold:#b8935a;
+  --line:light-dark(#d6dfec,#26355a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#e8eef8}
+.bar{display:flex;align-items:center;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:50%}
+.brand span{font:600 26px/1 "Cormorant Garamond",serif;letter-spacing:.5px}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+
+/* Hero */
+.hero{background:var(--navy);color:#e8eef8;padding:clamp(28px,5vw,72px) 0 clamp(36px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .hero h1{font-size:clamp(48px,7.4vw,92px);line-height:1}
+  .hero h1 .hero-sub{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.25;margin-top:16px;color:#dbe4f3}
+.hero h1 em{font-style:italic;font-weight:500;color:#c9d7ef}
+.hero p{color:#c3cee3;font-size:17px;max-width:46ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pair img:last-child{transform:translateY(28px)}
+
+/* Promise strip */
+.promise{background:var(--pale);color:var(--navy)}
+.promise ul{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;font-size:15px}
+.promise li::before{content:"✦";color:var(--gold);margin-right:8px}
+
+/* Shop */
+.shop{padding:clamp(40px,6vw,80px) 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.head h2{font-size:clamp(32px,4vw,44px)}
+.head p{margin:6px 0 0;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,26,51,.14)}
+.card button.pic{padding:0;border:0;background:none;cursor:zoom-in}
+.card img{aspect-ratio:1;object-fit:cover;width:100%}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:23px}
+.card .mat{font-size:14px;color:var(--soft)}
+.price{font:600 22px/1 "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
+.acts{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.alt{font-size:14px;color:var(--soft)}
+.btn.added{background:#3f7a5a}
+/* Basket */
+#basket{width:min(94vw,480px)}
+#basket .in{padding:22px}
+#basket h3{font-size:30px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.row .nm{font-weight:500;line-height:1.3}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.tot{display:flex;justify-content:space-between;font:600 24px/1 "Cormorant Garamond",serif;margin:18px 0 6px}
+.ref{background:var(--pale);color:var(--navy);border-radius:10px;padding:12px 14px;font-size:15px;margin:12px 0}
+.ref b{font-size:18px;letter-spacing:1px}
+.steps{font-size:14px;color:var(--soft);padding-left:18px;margin:10px 0 16px}
+.btn.wide{width:100%}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.empty{color:var(--soft);padding:20px 0}
+.note{margin-top:22px;font-size:14px;color:var(--soft);text-align:center}
+
+/* About */
+.about{background:var(--pale);color:var(--navy);padding:clamp(40px,6vw,80px) 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about img{border-radius:50%;width:min(320px,100%);margin:0 auto;box-shadow:0 18px 40px rgba(14,26,51,.25)}
+.about h2{font-size:clamp(32px,4vw,44px);margin-bottom:14px}
+.about p{max-width:60ch;margin:0 0 14px;color:#33405e}
+
+/* Footer */
+footer{background:var(--navy);color:#c3cee3;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .brand span{color:#e8eef8}
+
+/* Lightbox */
+dialog{border:0;padding:0;border-radius:16px;max-width:min(92vw,720px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(8,14,30,.8)}
+dialog img{width:100%;max-height:72vh;object-fit:contain;background:#000}
+dialog .cap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;flex-wrap:wrap}
+dialog .cap h3{font-size:24px}
+.close{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+
+@media(max-width:760px){
+  .hero .wrap,.about .wrap{grid-template-columns:1fr}
+  nav a.hide-sm{display:none}
+  .pair img:last-child{transform:translateY(16px)}
+}
+@media(max-width:420px){.brand span{font-size:22px}.bar .btn{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Lizita Jewellery home"><img src="images/logo.png" alt=""><span>Lizita</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a class="btn" href="https://e2npf5-cx.myshopify.com/" target="_blank" rel="noopener">Shopify store</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Delicate Designs <span class="hero-sub">Handmade jewellery to <em>finish your outfit</em> – and feel unique</span></h1>
+        <p>Delicate earrings and pendants, made by hand in small batches. Each piece is chosen to add a special, quietly beautiful touch to whatever you wear.</p>
+        <div class="cta">
+          <a class="btn" href="#shop">Browse the collection</a>
+          <a class="btn ghost" href="https://e2npf5-cx.myshopify.com/" target="_blank" rel="noopener">Shop on Shopify</a>
+        </div>
+      </div>
+      <div class="pair">
+        <img src="images/green-stone-tassel.jpg" alt="Gold tassel earrings with green faceted stones">
+        <img src="images/pressed-rose.jpg" alt="Gold-framed pressed red rose earrings">
+      </div>
+    </div>
+  </section>
+
+  <div class="promise">
+    <ul class="wrap">
+      <li>Handmade in small batches</li>
+      <li>Gift-ready packaging</li>
+      <li>Secure checkout via Shopify</li>
+    </ul>
+  </div>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>The collection</h2>
+          <p>Tap a photo to see it larger.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter pieces"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Tap Buy now for secure card checkout, or shop on our <a href="https://e2npf5-cx.myshopify.com/" target="_blank" rel="noopener">Shopify store</a>.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <img src="images/logo.png" alt="Lizita Jewellery logo">
+      <div>
+        <h2>About Lizita</h2>
+        <p>Lizita Jewellery is about the finishing touch – the small, delicate detail that makes an outfit feel like yours. From pressed real flowers set in resin to faceted amethyst, black onyx and shimmering abalone, every piece is handcrafted to feel special.</p>
+        <p>Wear them every day, save them for an occasion, or give them to someone who deserves to feel unique.</p>
+        <a class="btn" href="https://e2npf5-cx.myshopify.com/" target="_blank" rel="noopener">Visit the Shopify store</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo.png" alt=""><span>Lizita Jewellery</span></a>
+    <span>Handmade jewellery · <a href="https://e2npf5-cx.myshopify.com/" target="_blank" rel="noopener">Shop online</a></span>
+    <span>© <span id="yr">2026</span> Lizita Jewellery</span>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="Product photo">
+  <img id="boxImg" src="" alt="">
+  <div class="cap">
+    <h3 id="boxName"></h3>
+    <div class="cta">
+      <a class="btn" id="boxBuy" href="https://e2npf5-cx.myshopify.com/" target="_blank" rel="noopener">Buy on Shopify</a>
+      <button class="close" id="boxClose" aria-label="Close">×</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+  // ===== STRIPE PAYMENT LINKS – one per type of piece =====
+  // Paste each Stripe payment link between the quotes.
+  const TYPE_LINKS = {
+    "Earrings": "https://buy.stripe.com/4gM4gB1UYayG5kSd2p2400o",
+    "Pressed flowers": "https://buy.stripe.com/4gM4gB1UYayG5kSd2p2400o",
+    "Necklaces": "https://buy.stripe.com/9B6bJ3gPSbCK00y0fD2400n",
+    "Gifts": "https://buy.stripe.com/6oU28t2Z25emfZw0fD2400q"
+  };
+  // ========================================================
+  const money = v => "£" + Number(v).toFixed(2);
+  // Edit this list to add or change pieces.
+  // "link" can be swapped for each product's own Shopify page URL.
+  const STORE = "https://e2npf5-cx.myshopify.com/";
+  const items = [
+    {n:"Pressed Pansy Earrings", p:12.5, m:"Real pressed flowers in clear resin · gold-tone hooks", img:"pressed-pansy", cat:"Pressed flowers"},
+    {n:"Pressed Rose Earrings", p:12.5, m:"Real pressed rose in resin · hammered gold frame", img:"pressed-rose", cat:"Pressed flowers"},
+    {n:"Green Stone Tassel Drops", p:12.5, m:"Faceted green stone · gold snake-chain tassel", img:"green-stone-tassel", cat:"Earrings"},
+    {n:"Amethyst Teardrops", p:12.5, m:"Faceted amethyst · silver bezel and hooks", img:"amethyst-drop", cat:"Earrings"},
+    {n:"Black Onyx Drops", p:12.5, m:"Faceted black onyx · gold plated threader hooks", img:"black-onyx", cat:"Earrings"},
+    {n:"Abalone Feather Earrings", p:12.5, m:"Iridescent abalone shell · silver-tone frame", img:"abalone-feather", cat:"Earrings"},
+    {n:"Rose Gold Leaf Earrings", p:12.5, m:"Rose gold tone · line of sparkling CZ stones", img:"rose-gold-leaf", cat:"Earrings"},
+    {n:"Sapphire Blue Teardrops", p:12.5, m:"Deep blue crystal · CZ accent · huggie hoop", img:"sapphire-drop", cat:"Earrings"},
+    {n:"Celtic Knot Drops", p:12.5, m:"Silver Celtic knot · milky white oval stone", img:"celtic-knot", cat:"Earrings"},
+    {n:"Silver Tassel Threaders", p:12.5, m:"Fine silver snake and box chains · long drop", img:"silver-tassel", cat:"Earrings"},
+    {n:"Gold Chain Drops", p:12.5, m:"Gold tone studs · double fine-chain drop", img:"gold-chain-drop", cat:"Earrings"},
+    {n:"Ocean Shell Teardrops", p:12.5, m:"Turquoise seashell scene · silver-tone hooks", img:"ocean-shell", cat:"Earrings"},
+    {n:"Purple Teardrop Pendant", p:15, m:"Purple faceted stone · rose gold twist chain", img:"amethyst-pendant", cat:"Necklaces"},
+    {n:"Cat Phone Holder", p:15, m:"Black sitting-cat phone stand", img:"cat-stand", cat:"Gifts"}
+  ].map(i => ({...i, link: i.link || STORE}));
+  // Adds the piece's name to the Stripe link so you can see which item was bought.
+  const buyLink = it => { const l = TYPE_LINKS[it.cat]; if (!l) return ""; return l + (l.includes("?") ? "&" : "?") + "client_reference_id=" + it.img; };
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const cats = ["All", ...new Set(items.map(i => i.cat))];
+  const grid = document.getElementById("grid");
+  const filters = document.getElementById("filters");
+  let active = "All";
+
+  filters.innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c===active}">${esc(c)}</button>`).join("");
+
+  const render = () => {
+    grid.innerHTML = items.map((it, idx) => (active==="All" || it.cat===active) ? `
+      <article class="card">
+        <button class="pic" type="button" data-i="${idx}" aria-label="View ${esc(it.n)} larger">
+          <img src="images/${esc(it.img)}.jpg" alt="${esc(it.n)}" loading="lazy">
+        </button>
+        <div class="body">
+          <h3>${esc(it.n)}</h3>
+          <div class="mat">${esc(it.m)}</div>
+          <div class="price">${money(it.p)}</div>
+          <div class="acts">
+            ${buyLink(it) ? `<a class="btn" href="${esc(buyLink(it))}" target="_blank" rel="noopener">Buy now</a>`
+                          : `<span class="btn" aria-disabled="true">Buy now – coming soon</span>`}
+            <a class="alt" href="${esc(it.link)}" target="_blank" rel="noopener">or buy on Shopify</a>
+          </div>
+        </div>
+      </article>` : "").join("");
+  };
+  render();
+
+  filters.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    active = b.dataset.c;
+    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  });
+
+  const box = document.getElementById("box");
+  grid.addEventListener("click", e => {
+    const b = e.target.closest("button.pic"); if (!b) return;
+    const it = items[b.dataset.i];
+    document.getElementById("boxImg").src = `images/${it.img}.jpg`;
+    document.getElementById("boxImg").alt = it.n;
+    document.getElementById("boxName").textContent = it.n;
+    const bl = buyLink(it); const bb = document.getElementById("boxBuy"); bb.href = bl || it.link; bb.textContent = bl ? "Buy now – " + money(it.p) : "Buy on Shopify";
+    if (box.showModal) box.showModal();
+  });
+  document.getElementById("boxClose").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
